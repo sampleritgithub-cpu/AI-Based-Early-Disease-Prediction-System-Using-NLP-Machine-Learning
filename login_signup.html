@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+.tabs { display:flex; justify-content:space-around; margin-bottom:25px; cursor:pointer; }
+.tab { padding:12px 25px; border-radius:15px; background: rgba(255,255,255,0.1); transition:0.3s; }
+.tab.active { background:#ffdd59; color:#000; }
+.form-section { display:none; animation:fadeIn 0.5s ease-out; padding:25px; background: rgba(0,0,0,0.7); border-radius:20px; box-shadow:0 0 20px rgba(0,0,0,0.6); }
+.form-section.active { display:block; }
+input, button { width:100%; padding:12px; border-radius:12px; border:none; margin-bottom:15px; font-size:16px; }
+input { background: rgba(255,255,255,0.2); color:#fff; }
+button { background:#ffdd59; color:#000; font-weight:bold; cursor:pointer; }
+button:hover { transform: scale(1.05);}
+.error { color:red; text-align:center; margin-bottom:10px;}
+</style>
+
+<div style="max-width:400px; margin:50px auto;">
+    <div class="tabs">
+        <div id="login-tab" class="tab active" onclick="showForm('login')">Login</div>
+        <div id="signup-tab" class="tab" onclick="showForm('signup')">Signup</div>
+    </div>
+
+    <div id="login-form" class="form-section active">
+        {% if login_error %}<div class="error">{{ login_error }}</div>{% endif %}
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit" onclick="animateButton(this)">Login</button>
+        </form>
+    </div>
+
+    <div id="signup-form" class="form-section">
+        {% if signup_error %}<div class="error">{{ signup_error }}</div>{% endif %}
+        <form method="post" action="{% url 'signup' %}">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit" onclick="animateButton(this)">Signup</button>
+        </form>
+    </div>
+</div>
+<script>showForm('login');</script>
+{% endblock %}

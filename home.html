@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+.welcome { text-align:center; font-size:28px; color:#ffdd59; margin-bottom:25px; text-shadow: 1px 1px 5px rgba(0,0,0,0.7);}
+.symptom-form { background: rgba(255,255,255,0.05); padding:25px; border-radius:20px; box-shadow:0 0 20px rgba(0,0,0,0.6); backdrop-filter:blur(5px); margin-bottom:30px; }
+.symptom-form textarea { width:100%; padding:15px; border-radius:12px; border:none; resize:vertical; font-size:16px; margin-bottom:15px; background: rgba(255,255,255,0.2); color:#fff;}
+.symptom-form button { width:100%; background:#ffdd59; color:#000; font-weight:bold; padding:15px; border-radius:12px; cursor:pointer;}
+.result-box { background: rgba(0,0,0,0.7); border-left:5px solid #ffdd59; padding:25px; border-radius:20px; box-shadow:0 0 25px rgba(0,0,0,0.7); animation:fadeIn 0.8s ease-out;}
+.result-box h3 { color:#ffdd59; margin-bottom:15px;}
+.result-box pre { background: rgba(255,255,255,0.1); padding:15px; border-radius:12px; overflow-x:auto; color:#fff;}
+.actions { margin-top:20px; display:flex; gap:20px; flex-wrap:wrap;}
+.actions a { flex:1; text-align:center; padding:12px; background:#ffdd59; color:#000; border-radius:12px; font-weight:bold; transition: transform 0.2s;}
+.actions a:hover { transform: scale(1.05);}
+</style>
+
+<div class="welcome">
+    Welcome, {{ request.user.username }}! Enter your symptoms below:
+</div>
+
+<div class="symptom-form">
+    <form method="post" action="{% url 'predict' %}">
+        {% csrf_token %}
+        <textarea name="symptoms" rows="5" placeholder="Describe your symptoms..." required></textarea>
+        <button type="submit" onclick="animateButton(this)">Predict Disease</button>
+    </form>
+</div>
+
+{% if result %}
+<div class="result-box">
+    <h3>Predicted Disease:</h3>
+    <pre>{{ result }}</pre>
+    <div class="actions">
+        <a href="{% url 'download_pdf' %}">Download Medical Report (PDF)</a>
+        <a href="{% url 'chatbot' %}">Chat with Doctor Bot</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

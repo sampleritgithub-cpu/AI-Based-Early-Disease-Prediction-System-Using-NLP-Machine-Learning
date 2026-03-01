@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard</h2>
+<a href="{% url 'predict' %}" class="button" onclick="animateButton(this)">Predict Disease</a>
+<hr>
+<h3>Your Prediction History</h3>
+{% for h in history %}
+<pre>
+Date: {{ h.date }}
+Symptoms: {{ h.symptoms }}
+Disease: {{ h.disease }}
+</pre>
+<hr>
+{% empty %}
+<p>No predictions yet.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Prediction Result</h2>
+<pre>{{ result }}</pre>
+<a href="{% url 'download_pdf' %}" onclick="animateButton(this)">Download Medical Report (PDF)</a><br>
+<a href="{% url 'chatbot' %}" onclick="animateButton(this)">Chat with Doctor Bot</a><br>
+<a href="{% url 'dashboard' %}" onclick="animateButton(this)">Back to Dashboard</a>
+{% endblock %}

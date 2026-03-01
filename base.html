@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI-Based Early Disease Prediction System</title>
+<style>
+/* ===== Global ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+body {
+    background: url("{% static 'images/e1f029bb-dae9-4b1a-895e-b78a72dc2567.png' %}") no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Overlay container for page content */
+.container {
+    background: rgba(0,0,0,0.65);
+    margin: 40px auto;
+    padding: 30px;
+    max-width: 1000px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.7);
+    animation: fadeIn 1s ease-out;
+}
+
+/* Header & Navbar */
+header {
+    text-align:center;
+    padding:25px;
+    font-size:30px;
+    font-weight:bold;
+    background: rgba(0,0,0,0.7);
+    color:#ffdd59;
+    border-radius:20px 20px 0 0;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+    animation: slideDown 1s ease-out;
+}
+nav {
+    text-align:center;
+    margin:20px 0;
+}
+nav a {
+    margin:0 15px;
+    padding:12px 25px;
+    border:1px solid #ffdd59;
+    border-radius:25px;
+    transition:0.3s;
+    color:#ffdd59;
+    font-weight:bold;
+}
+nav a:hover {
+    background:#ffdd59;
+    color:#000;
+    transform:scale(1.05);
+}
+
+/* ===== Animations ===== */
+@keyframes slideDown {0%{transform:translateY(-100px);opacity:0;} 100%{transform:translateY(0);opacity:1;}}
+@keyframes fadeIn {0%{opacity:0;transform:scale(0.95);}100%{opacity:1;transform:scale(1);}}
+button, a.button {cursor:pointer; transition:0.2s;}
+button:hover, a.button:hover {transform:scale(1.05);}
+</style>
+<script>
+function animateButton(btn){btn.style.transform="scale(1.1)"; setTimeout(()=>btn.style.transform="scale(1)",200);}
+function showForm(tab){
+    document.getElementById('login-form').classList.remove('active');
+    document.getElementById('signup-form').classList.remove('active');
+    document.getElementById('login-tab').classList.remove('active');
+    document.getElementById('signup-tab').classList.remove('active');
+    if(tab=='login'){
+        document.getElementById('login-form').classList.add('active');
+        document.getElementById('login-tab').classList.add('active');
+    } else {
+        document.getElementById('signup-form').classList.add('active');
+        document.getElementById('signup-tab').classList.add('active');
+    }
+}
+</script>
+</head>
+<body>
+<header>AI-Based Early Disease Prediction System</header>
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'predict' %}">Predict</a>
+    <a href="{% url 'chatbot' %}">Chatbot</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</nav>
+<div class="container">
+{% block content %}{% endblock %}
+</div>
+</body>
+</html>

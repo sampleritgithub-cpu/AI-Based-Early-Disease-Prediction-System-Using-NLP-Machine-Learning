@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Doctor Chatbot</h2>
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="message" placeholder="Ask something..." required>
+    <button type="submit" onclick="animateButton(this)">Send</button>
+</form>
+<div class="chat-box" style="max-height:350px; overflow-y:auto; background:rgba(255,255,255,0.1); padding:15px; border-radius:15px; margin-top:20px;">
+    {% for msg in conversation %}
+        <p style="padding:10px; border-radius:10px; margin-bottom:8px; background: rgba(255,255,255,0.2);"><strong>{{ msg.role|capfirst }}:</strong> {{ msg.content }}</p>
+    {% endfor %}
+</div>
+{% endblock %}

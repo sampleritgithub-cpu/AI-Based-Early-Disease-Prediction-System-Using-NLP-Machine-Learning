@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Enter your symptoms</h2>
+<form method="post" action="{% url 'predict' %}">
+    {% csrf_token %}
+    <textarea name="symptoms" rows="5" cols="50" placeholder="Describe your symptoms"></textarea>
+    <br><br>
+    <button type="submit">Predict</button>
+</form>
+{% endblock %}
